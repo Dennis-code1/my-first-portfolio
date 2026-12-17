@@ -648,77 +648,148 @@
             </div>
           </div>
 
-          <!-- CONTACT FORM -->
-          <div class="col-lg-7">
-            <div class="contact-form-card">
-              <h3>Send Me a Message</h3>
+         
+<!-- ================= CONTACT FORM ================= -->
 
-              <form id="contactForm">
-                <div class="mb-3">
-                  <label for="contactName">Your Name</label>
-                  <input
-                    type="text"
-                    id="contactName"
-                    name="name"
-                    class="form-control"
-                    placeholder="Enter your name"
-                    required
-                  />
+<div class="col-lg-7">
+
+    <div class="contact-form-card">
+
+        <div class="contact-form-header">
+            <span class="contact-label">LET'S CONNECT</span>
+            <h3>Send Me a Message <span>✉</span></h3>
+            <p>
+                Have a question, project idea or opportunity?
+                I'd love to hear from you.
+            </p>
+        </div>
+
+        <form id="contactForm">
+
+            <!-- NAME -->
+            <div class="mb-4">
+                <label for="contactName">
+                    Your Name <span>*</span>
+                </label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-person"></i>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        class="form-control"
+                        placeholder="e.g. John Mensah"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="80"
+                        required
+                    />
                 </div>
-
-                <div class="mb-3">
-                  <label for="contactEmail">Your Email</label>
-                  <input
-                    type="email"
-                    id="contactEmail"
-                    name="email"
-                    class="form-control"
-                    placeholder="Enter your email"
-                    required
-                  />
-                </div>
-
-                <div class="mb-3">
-                  <label for="contactSubject">Subject</label>
-                  <input
-                    type="text"
-                    id="contactSubject"
-                    name="subject"
-                    class="form-control"
-                    placeholder="Enter message subject"
-                    required
-                  />
-                </div>
-
-                <div class="mb-3">
-                  <label for="contactMessage">Your Message</label>
-                  <textarea
-                    id="contactMessage"
-                    name="message"
-                    class="form-control"
-                    rows="5"
-                    placeholder="Write your message..."
-                    required
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  id="sendMessageBtn"
-                  class="contact-submit-btn"
-                >
-                  <span id="buttonText">Send Message</span>
-                  <i class="bi bi-send-fill"></i>
-                </button>
-
-                <div
-                  id="contactStatus"
-                  class="contact-status"
-                  role="status"
-                  aria-live="polite"
-                ></div>
-              </form>
             </div>
+
+            <!-- EMAIL -->
+            <div class="mb-4">
+                <label for="contactEmail">
+                    Email Address <span>*</span>
+                </label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="email"
+                        class="form-control"
+                        placeholder="example@email.com"
+                        autocomplete="email"
+                        maxlength="254"
+                        required
+                    />
+                </div>
+            </div>
+
+            <!-- SUBJECT -->
+            <div class="mb-4">
+                <label for="contactSubject">
+                    Subject <span>*</span>
+                </label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-chat-left-text"></i>
+
+                    <input
+                        type="text"
+                        id="contactSubject"
+                        name="subject"
+                        class="form-control"
+                        placeholder="What would you like to discuss?"
+                        maxlength="120"
+                        required
+                    />
+                </div>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mb-4">
+                <label for="contactMessage">
+                    Your Message <span>*</span>
+                </label>
+
+                <div class="input-wrapper textarea-wrapper">
+                    <i class="bi bi-pencil-square"></i>
+
+                    <textarea
+                        id="contactMessage"
+                        name="message"
+                        class="form-control"
+                        rows="6"
+                        minlength="10"
+                        maxlength="3000"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="message-hint">
+                    <span>Tell me a little about your inquiry.</span>
+                    <span id="messageCounter">0 / 3000</span>
+                </div>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button
+                type="submit"
+                id="sendMessageBtn"
+                class="contact-submit-btn"
+            >
+                <span id="buttonText">Send Message</span>
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <!-- STATUS MESSAGE -->
+            <div
+                id="contactStatus"
+                class="contact-status"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <p class="privacy-note">
+                <i class="bi bi-shield-check"></i>
+                Your information will only be used to respond to your message.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ================= END CONTACT FORM ================= -->
+
           </div>
         </div>
       </div>

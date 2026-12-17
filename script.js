@@ -110,6 +110,19 @@ if (contactForm) {
 }
 
 // ==========================================
+// CONTACT MESSAGE CHARACTER COUNTER
+// ==========================================
+
+const messageInput = document.getElementById("contactMessage");
+const messageCounter = document.getElementById("messageCounter");
+
+if (messageInput && messageCounter) {
+  messageInput.addEventListener("input", function () {
+    messageCounter.textContent = `${messageInput.value.length} / 3000`;
+  });
+}
+
+// ==========================================
 // 3. SCROLL REVEAL ANIMATIONS
 // ==========================================
 
