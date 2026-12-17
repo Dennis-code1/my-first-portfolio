@@ -109,3 +109,63 @@ navItems.forEach((link) => {
     }
   });
 });
+
+// ================= CONTACT FORM EMAIL =================
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const sendButton = document.getElementById("sendMessageBtn");
+    const buttonText = document.getElementById("buttonText");
+    const status = document.getElementById("contactStatus");
+
+    sendButton.disabled = true;
+    buttonText.textContent = "Sending...";
+
+    status.textContent = "";
+    status.className = "contact-status";
+
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/aloysiousdennis90@gmail.com",
+        {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: {
+            Accept: "application/json",
+          },
+        },
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || result.success === "false") {
+        throw new Error("Email delivery failed.");
+      }
+
+      status.textContent =
+        "Thank you, " +
+        contactForm.elements["name"].value +
+        "! Your message has been sent successfully. I'll get back to you soon.";
+
+      status.classList.add("success");
+
+      contactForm.reset();
+    } catch (error) {
+      status.textContent =
+        "Sorry, your message could not be sent. Please try again.";
+
+      status.classList.add("error");
+
+      console.error("Contact form error:", error);
+    } finally {
+      sendButton.disabled = false;
+      buttonText.textContent = "Send Message";
+    }
+  });
+}
+
+// ================= END CONTACT FORM EMAIL =================
